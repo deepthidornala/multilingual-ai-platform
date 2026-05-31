@@ -1,0 +1,27 @@
+# Combined Python requirements for all three backend microservices.
+# Install with: pip install -r requirements.txt
+
+# --- Web framework (shared) ---
+django>=4.2
+djangorestframework>=3.14
+django-cors-headers>=4.3
+
+# --- ML / model serving (shared) ---
+transformers>=4.36
+torch>=2.1
+sentencepiece
+protobuf
+
+# --- Translation service ---
+deep-translator>=1.11
+
+# --- Speech recognition service ---
+numpy
+scipy
+soundfile
+pydub
+imageio-ffmpeg>=0.5
+
+# --- Speech synthesis service ---
+pyttsx3
+gTTS

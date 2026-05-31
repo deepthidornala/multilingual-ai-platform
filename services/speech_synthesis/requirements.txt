@@ -1,0 +1,16 @@
+django>=4.2
+djangorestframework>=3.14
+django-cors-headers>=4.3
+
+# Primary TTS backend: facebook/mms-tts-* VITS models via Transformers.
+transformers>=4.36
+torch>=2.1
+
+# Audio encoding helpers.
+numpy
+scipy
+soundfile
+
+# Offline fallback engines used when MMS-TTS can't synthesize a language.
+pyttsx3
+gTTS

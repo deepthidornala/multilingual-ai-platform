@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  translation:
+    build: ./services/translation
+    ports:
+      - "8010:8010"
+    environment:
+      - DJANGO_SETTINGS_MODULE=translation_service.settings
+    volumes:
+      - model_cache:/root/.cache
+    command: python manage.py runserver 0.0.0.0:8010
+
+  speech-synthesis:
+    build: ./services/speech_synthesis
+    ports:
+      - "8011:8011"
+    environment:
+      - DJANGO_SETTINGS_MODULE=speech_synthesis.settings
+    volumes:
+      - model_cache:/root/.cache
+    command: python manage.py runserver 0.0.0.0:8011
+
+  speech-recognition:
+    build: ./services/speech_recognition
+    ports:
+      - "8012:8012"
+    environment:
+      - DJANGO_SETTINGS_MODULE=speech_recognition.settings
+    volumes:
+      - model_cache:/root/.cache
+    command: python manage.py runserver 0.0.0.0:8012
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3001:3001"
+    depends_on:
+      - translation
+      - speech-synthesis
+      - speech-recognition
+    environment:
+      - REACT_APP_TRANSLATION_API=http://localhost:8010/api
+      - REACT_APP_TTS_API=http://localhost:8011/api
+      - REACT_APP_STT_API=http://localhost:8012/api
+
+volumes:
+  model_cache:

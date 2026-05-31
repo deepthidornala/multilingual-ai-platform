@@ -1,0 +1,13 @@
+django>=4.2
+djangorestframework>=3.14
+django-cors-headers>=4.3
+
+# Primary translation backend — works without any API key or model download.
+deep-translator>=1.11
+
+# Optional: IndicTrans2 / MarianMT model backend via HuggingFace Transformers.
+# Only used when `ai4bharat/indictrans2-en-indic-1B` access is available.
+transformers>=4.36
+torch>=2.1
+sentencepiece
+protobuf

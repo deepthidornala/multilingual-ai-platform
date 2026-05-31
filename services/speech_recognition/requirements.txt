@@ -1,0 +1,16 @@
+django>=4.2
+djangorestframework>=3.14
+django-cors-headers>=4.3
+
+# Core STT: OpenAI Whisper served via HuggingFace Transformers.
+transformers>=4.36
+torch>=2.1
+
+# Audio decoding / resampling.
+numpy
+scipy
+soundfile
+# Ships a portable ffmpeg binary so webm/opus, mp3 and m4a uploads decode
+# without requiring a system-wide ffmpeg install.
+imageio-ffmpeg>=0.5
+pydub
